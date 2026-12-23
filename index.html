@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- Etiqueta para que Google y otros buscadores NO indexen esta página -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Nuestros Recuerdos — Galería Familiar</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fuentes cálidas y clásicas: Playfair Display (títulos) e Inter (textos legibles) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            parchment: '#F3EDE2',
+            espresso: '#3B332B',
+            umber: '#6B5D52',
+            terracotta: '#B08968',
+            terracottaDark: '#8F6B4D',
+            borderWarm: '#E6DDD0'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #3B332B;
+      font-family: 'Inter', system-ui, sans-serif;
+      scroll-behavior: smooth;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .paper-bg {
+      background-color: #FAF7F2;
+      background-image: radial-gradient(#E6DDD0 0.75px, transparent 0.75px);
+      background-size: 24px 24px;
+    }
+
+    .polaroid-card {
+      background: #FFFFFF;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px -5px rgba(59, 51, 43, 0.08), 0 4px 10px -2px rgba(59, 51, 43, 0.04);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      border: 1px solid #EFE7DC;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @media (hover: hover) {
+      .polaroid-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 35px -8px rgba(59, 51, 43, 0.14), 0 8px 16px -4px rgba(59, 51, 43, 0.06);
+      }
+    }
+
+    .polaroid-card.is-opened {
+      border-color: rgba(176, 137, 104, 0.45);
+    }
+
+    /* Variaciones sutiles de sobres cerrados */
+    .surprise-cover-0 {
+      background: linear-gradient(140deg, #F6F1E7 0%, #E9DFD0 100%);
+    }
+    .surprise-cover-1 {
+      background: linear-gradient(140deg, #F3EDE2 0%, #E4D7C5 100%);
+    }
+    .surprise-cover-2 {
+      background: linear-gradient(140deg, #F8F4EC 0%, #ECE3D5 100%);
+    }
+
+    .safe-top {
+      padding-top: max(1rem, env(safe-area-inset-top));
+    }
+
+    .safe-bottom {
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.45s ease-out forwards;
+    }
+
+    @keyframes revealFlip {
+      0% { opacity: 0.35; transform: scale(0.96) rotateY(-12deg); }
+      100% { opacity: 1; transform: scale(1) rotateY(0deg); }
+    }
+
+    .reveal-anim {
+      animation: revealFlip 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="paper-bg min-h-screen antialiased selection:bg-terracotta/25 selection:text-espresso">
+
+  <!-- =========================================================
+       1. PANTALLA DE BLOQUEO CON CONTRASEÑA
+       ========================================================= -->
+  <div id="lock-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-cream/95 backdrop-blur-sm">
+    <div id="lock-card" class="w-full max-w-md bg-white rounded-3xl shadow-xl border border-borderWarm p-8 sm:p-10 text-center fade-in">
+      <div class="mx-auto mb-5 w-16 h-16 rounded-full bg-parchment flex items-center justify-center text-terracotta shadow-inner">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+        </svg>
+      </div>
+
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso mb-2">
+        Nuestros Recuerdos
+      </h1>
+      <p class="text-umber text-base sm:text-lg mb-7">
+        Galería privada de mi familia
+      </p>
+
+      <form id="login-form" class="space-y-4 text-left">
+        <div>
+          <label for="password-input" class="block text-sm font-medium text-espresso mb-2">
+            Introduce la contraseña familiar
+          </label>
+          <div class="relative">
+            <input
+              id="password-input"
+              type="password"
+              autocomplete="off"
+              autocapitalize="none"
+              autocorrect="off"
+              spellcheck="false"
+              enterkeyhint="go"
+              placeholder="Escribe la clave aquí..."
+              class="w-full px-4 py-4 pr-14 text-lg rounded-2xl border-2 border-borderWarm bg-cream/50 text-espresso placeholder-umber/50 focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 transition"
+              required
+            />
+            <button
+              type="button"
+              id="toggle-password"
+              aria-label="Mostrar u ocultar contraseña"
+              class="absolute right-3 top-1/2 -translate-y-1/2 p-2 text-umber hover:text-espresso rounded-xl transition"
+            >
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <p id="error-msg" class="hidden text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-2.5 text-sm font-medium text-center">
+          Contraseña incorrecta. Inténtalo de nuevo.
+        </p>
+
+        <button
+          type="submit"
+          class="w-full py-4 px-6 rounded-2xl bg-terracotta hover:bg-terracottaDark active:scale-[0.99] text-white font-semibold text-xl shadow-md transition cursor-pointer"
+        >
+          Entrar
+        </button>
+      </form>
+
+      <div class="mt-6">
+        <button
+          type="button"
+          id="hint-toggle"
+          class="text-sm text-umber hover:text-terracotta underline underline-offset-4 transition cursor-pointer"
+        >
+          ¿Necesitas una pista?
+        </button>
+        <p id="hint-text" class="hidden mt-2 text-sm text-espresso bg-parchment/70 rounded-xl p-3">
+          <strong>Pista:</strong> Papá, mamá, hijos, abuelos y tíos juntos forman una...
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. CONTENIDO PRINCIPAL DE LA GALERÍA
+       ========================================================= -->
+  <div id="main-content" class="hidden min-h-screen flex flex-col">
+
+    <!-- Cabecera emotiva -->
+    <header class="w-full bg-gradient-to-b from-parchment/90 via-cream to-transparent safe-top pb-8 px-4 sm:px-6 text-center border-b border-borderWarm/70">
+      <div class="max-w-4xl mx-auto fade-in">
+        <p class="uppercase tracking-[0.22em] text-xs sm:text-sm font-semibold text-terracotta mb-3">
+          Álbum Privado de Familia
+        </p>
+        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-espresso tracking-tight mb-4">
+          Nuestros Recuerdos
+        </h1>
+        <p class="font-serif italic text-xl sm:text-2xl text-umber mb-6">
+          Para vosotros con mucho cariño
+        </p>
+        <div class="w-20 h-1 bg-terracotta/50 mx-auto rounded-full mb-5"></div>
+        <p class="text-base sm:text-lg text-umber max-w-2xl mx-auto leading-relaxed">
+          Cada regalo empieza cerrado como un calendario de adviento. Pulsa encima para abrirlo y dejar su portada a la vista.
+        </p>
+
+        <!-- Barra de progreso general -->
+        <div class="max-w-md mx-auto mt-6 bg-white/85 border border-borderWarm rounded-2xl px-4 py-3 shadow-sm">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-medium text-espresso mb-2">
+            <span>Progreso del álbum</span>
+            <span id="overall-progress-label" class="text-terracottaDark font-semibold">0 de 0 descubiertos</span>
+          </div>
+          <div class="w-full h-2.5 bg-parchment rounded-full overflow-hidden">
+            <div id="overall-progress-bar" class="h-full bg-terracotta rounded-full transition-all duration-500" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Barra de navegación -->
+    <nav class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-borderWarm py-3 px-4">
+      <div class="max-w-6xl mx-auto flex items-center justify-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+        <button data-filter="todos" class="filter-btn whitespace-nowrap px-6 py-2.5 rounded-full text-base sm:text-lg font-medium bg-terracotta text-white shadow-sm transition cursor-pointer">
+          Todos
+        </button>
+        <button data-filter="fotos" class="filter-btn whitespace-nowrap px-6 py-2.5 rounded-full text-base sm:text-lg font-medium bg-white text-espresso border border-borderWarm hover:border-terracotta transition cursor-pointer">
+          Fotografías
+        </button>
+        <button data-filter="videos" class="filter-btn whitespace-nowrap px-6 py-2.5 rounded-full text-base sm:text-lg font-medium bg-white text-espresso border border-borderWarm hover:border-terracotta transition cursor-pointer">
+          Vídeos
+        </button>
+      </div>
+    </nav>
+
+    <!-- Sub-barra justo debajo del menú para reiniciar portadas + aviso en página -->
+    <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-6">
+      <div class="flex flex-col items-center gap-3">
+        <button
+          type="button"
+          id="reset-covers-btn"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm sm:text-base font-medium bg-white text-espresso border border-borderWarm hover:border-terracotta hover:bg-parchment/60 shadow-sm transition cursor-pointer"
+        >
+          Reiniciar portadas
+        </button>
+
+        <div
+          id="reset-warning-banner"
+          role="alertdialog"
+          aria-modal="false"
+          class="hidden w-full max-w-xl bg-white border border-terracotta/60 rounded-2xl shadow-md px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 fade-in"
+        >
+          <p class="text-sm sm:text-base text-espresso font-medium text-center sm:text-left">
+            ¿Seguro que quieres restaurar las portadas? Volverán a cerrarse todos los regalos.
+          </p>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              id="cancel-reset-btn"
+              class="px-4 py-2.5 rounded-xl text-sm font-medium bg-parchment text-espresso hover:bg-borderWarm/70 transition cursor-pointer"
+            >
+              Cancelar
+            </button>
+            <button
+              type="button"
+              id="confirm-reset-btn"
+              class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-terracotta text-white hover:bg-terracottaDark transition cursor-pointer"
+            >
+              Sí, restaurar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16">
+
+      <!-- Sección de Fotografías Sorpresa -->
+      <section id="photos-section" aria-label="Galería de fotografías sorpresa">
+        <div class="flex items-baseline justify-between mb-8 border-b border-borderWarm pb-3">
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso">
+            Fotografías
+          </h2>
+          <span id="photo-count" class="text-sm sm:text-base text-umber font-medium"></span>
+        </div>
+
+        <div id="photo-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-7">
+          <!-- Generado automáticamente desde fotos-lista.js o fotos-lista.json -->
+        </div>
+      </section>
+
+      <!-- Separador editorial entre secciones -->
+      <div class="flex items-center gap-4 text-umber/60" aria-hidden="true">
+        <div class="h-px flex-1 bg-borderWarm"></div>
+        <span class="font-serif italic text-sm sm:text-base px-2">Memoria en movimiento</span>
+        <div class="h-px flex-1 bg-borderWarm"></div>
+      </div>
+
+      <!-- Sección de Vídeos Sorpresa -->
+      <section id="videos-section" aria-label="Vídeos familiares sorpresa">
+        <div class="flex items-baseline justify-between mb-8 border-b border-borderWarm pb-3">
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso">
+            Vídeos Antiguos
+          </h2>
+          <span id="video-count" class="text-sm sm:text-base text-umber font-medium"></span>
+        </div>
+
+        <div id="video-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-7">
+          <!-- Generado automáticamente desde videos-lista.js o videos-lista.json -->
+        </div>
+      </section>
+
+      <!-- Separador editorial antes de la dedicatoria -->
+      <div class="flex items-center gap-4 text-umber/60" aria-hidden="true">
+        <div class="h-px flex-1 bg-borderWarm"></div>
+        <span class="font-serif italic text-sm sm:text-base px-2">Un detalle para siempre</span>
+        <div class="h-px flex-1 bg-borderWarm"></div>
+      </div>
+
+      <!-- Dedicatoria Final -->
+      <section class="max-w-3xl mx-auto pt-2 pb-6">
+        <div class="bg-white rounded-3xl border border-borderWarm shadow-lg p-8 sm:p-12 text-center relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-parchment via-terracotta to-parchment"></div>
+          <p class="text-terracotta font-serif italic text-lg sm:text-xl mb-3">
+            Con todo mi cariño
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso mb-5">
+            Gracias por tantos momentos
+          </h2>
+          <p class="text-umber text-lg sm:text-xl leading-relaxed mb-6">
+            Encontrar ese viejo pendrive ha sido como abrir una pequeña máquina del tiempo. Quería que tuvierais estos recuerdos siempre a mano, para verlos juntos en el salón o cuando os apetezca sonreír un rato.
+          </p>
+          <p class="font-serif text-2xl text-espresso font-medium">
+            Os quiero muchísimo.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="py-8 px-4 text-center text-sm text-umber border-t border-borderWarm bg-parchment/40 safe-bottom">
+      <p>Galería familiar privada · Solo accesible con enlace y contraseña</p>
+      <button
+        id="lock-again-btn"
+        class="mt-3 inline-flex items-center gap-1.5 text-terracotta hover:text-terracottaDark underline underline-offset-4 cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+        </svg>
+        Cerrar y volver a bloquear
+      </button>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       3. VISOR INDIVIDUAL (SIN FLECHAS PARA MANTENER LA SORPRESA)
+       ========================================================= -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-espresso/95 backdrop-blur-sm flex flex-col justify-between px-4 safe-top safe-bottom" role="dialog" aria-modal="true" aria-labelledby="lightbox-label">
+    <!-- Barra superior -->
+    <div class="flex items-center justify-between gap-4 text-cream max-w-6xl w-full mx-auto">
+      <span id="lightbox-label" class="font-serif text-xl sm:text-2xl font-medium text-cream/95"></span>
+      <button
+        id="lightbox-close"
+        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/20 hover:bg-white/30 text-white font-semibold text-base shadow transition cursor-pointer"
+      >
+        Cerrar
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Contenido central (soporta deslizar hacia abajo en móvil para cerrar) -->
+    <div id="lightbox-stage" class="flex-1 flex items-center justify-center my-3 max-w-6xl w-full mx-auto touch-pan-y transition-transform duration-200">
+      <div class="flex flex-col items-center justify-center max-h-[74vh] w-full">
+        <p id="lightbox-loading" class="hidden text-cream/85 text-sm sm:text-base mb-3">
+          Cargando recuerdo...
+        </p>
+        <!-- Visor de FOTO -->
+        <img
+          id="lightbox-img"
+          src=""
+          alt="Recuerdo sorpresa"
+          class="hidden max-h-[70vh] sm:max-h-[78vh] w-auto max-w-[92vw] rounded-xl shadow-2xl border-2 border-white/80 object-contain bg-cream"
+        />
+        <!-- Visor de VÍDEO -->
+        <video
+          id="lightbox-video"
+          controls
+          playsinline
+          preload="metadata"
+          class="hidden max-h-[70vh] sm:max-h-[78vh] w-auto max-w-[92vw] rounded-xl shadow-2xl border-2 border-white/80 bg-black"
+        >
+          Tu navegador no puede reproducir este vídeo.
+        </video>
+        <p id="lightbox-error" class="hidden mt-4 text-cream bg-white/10 border border-white/20 rounded-2xl px-5 py-3 text-sm sm:text-base text-center">
+          No se ha podido cargar este archivo. Si es un vídeo .3gp antiguo, conviene convertirlo a MP4 (H.264 + AAC).
+        </p>
+      </div>
+    </div>
+
+    <!-- Botón inferior cómodo para el pulgar en móvil -->
+    <div class="max-w-md w-full mx-auto flex flex-col items-center gap-1.5">
+      <button
+        type="button"
+        id="lightbox-close-bottom"
+        class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white font-semibold text-base shadow-lg transition cursor-pointer"
+      >
+        Cerrar recuerdo
+      </button>
+      <span class="text-[11px] text-cream/65 sm:hidden">Desliza hacia abajo para cerrar</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       4. CONFIGURACIÓN Y LÓGICA
+       ========================================================= -->
+  <script src="fotos-lista.js?v=3"></script>
+  <script src="videos-lista.js?v=3"></script>
+  <script>
+    // 1. CONTRASEÑA
+    const FAMILY_PASSWORD = "familia";
+    const STORAGE_KEY = "nuestros_recuerdos_opened_v1";
+
+    // 2. LISTAS
+    let PHOTOS = [];
+    let VIDEOS = [];
+    const openedKeys = new Set(loadOpenedKeys());
+    const failedKeys = new Set();
+    const videoPosterCache = new Map();
+    const isFileProtocol = window.location.protocol === "file:";
+
+    function loadOpenedKeys() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveOpenedKeys() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...openedKeys]));
+      } catch {
+        // Ignorar si el almacenamiento local no está disponible
+      }
+    }
+
+    function normalizarLista(data, tipo) {
+      const rutas = Array.isArray(data) ? data : (data ? [data] : []);
+      return rutas.map((src, i) => ({
+        type: tipo,
+        src,
+        number: i + 1,
+        key: `${tipo}-${i + 1}`
+      }));
+    }
+
+    // =========================================================================
+    // LÓGICA DE LA PANTALLA DE CONTRASEÑA
+    // =========================================================================
+    const lockScreen = document.getElementById("lock-screen");
+    const lockCard = document.getElementById("lock-card");
+    const mainContent = document.getElementById("main-content");
+    const loginForm = document.getElementById("login-form");
+    const passwordInput = document.getElementById("password-input");
+    const errorMsg = document.getElementById("error-msg");
+    const togglePasswordBtn = document.getElementById("toggle-password");
+    const hintToggle = document.getElementById("hint-toggle");
+    const hintText = document.getElementById("hint-text");
+    const lockAgainBtn = document.getElementById("lock-again-btn");
+
+    if (sessionStorage.getItem("family_unlocked") === "true") {
+      unlockGallery();
+    }
+
+    function unlockGallery() {
+      lockScreen.classList.add("hidden");
+      mainContent.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (passwordInput.value.trim() === FAMILY_PASSWORD) {
+        sessionStorage.setItem("family_unlocked", "true");
+        errorMsg.classList.add("hidden");
+        unlockGallery();
+      } else {
+        errorMsg.classList.remove("hidden");
+        lockCard.classList.remove("shake");
+        void lockCard.offsetWidth;
+        lockCard.classList.add("shake");
+        passwordInput.select();
+      }
+    });
+
+    togglePasswordBtn.addEventListener("click", () => {
+      passwordInput.type = passwordInput.type === "password" ? "text" : "password";
+    });
+
+    hintToggle.addEventListener("click", () => {
+      hintText.classList.toggle("hidden");
+    });
+
+    lockAgainBtn.addEventListener("click", () => {
+      sessionStorage.removeItem("family_unlocked");
+      passwordInput.value = "";
+      errorMsg.classList.add("hidden");
+      mainContent.classList.add("hidden");
+      lockScreen.classList.remove("hidden");
+    });
+
+    // =========================================================================
+    // RENDERIZADO DE TARJETAS (ESTILO CALENDARIO DE ADVIENTO)
+    // =========================================================================
+    const photoGrid = document.getElementById("photo-grid");
+    const videoGrid = document.getElementById("video-grid");
+    const photoCount = document.getElementById("photo-count");
+    const videoCount = document.getElementById("video-count");
+    const overallProgressLabel = document.getElementById("overall-progress-label");
+    const overallProgressBar = document.getElementById("overall-progress-bar");
+    const photosSection = document.getElementById("photos-section");
+    const videosSection = document.getElementById("videos-section");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const resetCoversBtn = document.getElementById("reset-covers-btn");
+    const resetWarningBanner = document.getElementById("reset-warning-banner");
+    const cancelResetBtn = document.getElementById("cancel-reset-btn");
+    const confirmResetBtn = document.getElementById("confirm-reset-btn");
+
+    function giftIconSvg(type) {
+      return type === "foto"
+        ? `<svg class="w-10 h-10 sm:w-12 sm:h-12 text-terracotta group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+             <path stroke-linecap="round" stroke-linejoin="round" d="M20 12v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8m16 0H4m16 0V8a2 2 0 00-2-2h-3.5l-1.5-2h-2L9.5 6H6a2 2 0 00-2 2v4m8 0v10"/>
+           </svg>`
+        : `<svg class="w-10 h-10 sm:w-12 sm:h-12 text-terracotta group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+             <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+             <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+           </svg>`;
+    }
+
+    function updateCounters() {
+      const openedPhotos = PHOTOS.filter((p) => openedKeys.has(p.key)).length;
+      const openedVideos = VIDEOS.filter((v) => openedKeys.has(v.key)).length;
+      const totalItems = PHOTOS.length + VIDEOS.length;
+      const totalOpened = openedPhotos + openedVideos;
+      const pct = totalItems > 0 ? Math.round((totalOpened / totalItems) * 100) : 0;
+
+      photoCount.textContent = `${PHOTOS.length} ${PHOTOS.length === 1 ? "regalo" : "regalos"} · ${openedPhotos} abiertas`;
+      videoCount.textContent = `${VIDEOS.length} ${VIDEOS.length === 1 ? "vídeo" : "vídeos"} · ${openedVideos} abiertos`;
+      overallProgressLabel.textContent = `${totalOpened} de ${totalItems} descubiertos (${pct}%)`;
+      overallProgressBar.style.width = `${pct}%`;
+    }
+
+    function renderCardCover(card, item, animateReveal = false) {
+      const cover = card.querySelector(".card-cover");
+      if (!cover) return;
+
+      const isOpened = openedKeys.has(item.key);
+      card.classList.toggle("is-opened", isOpened);
+
+      if (!isOpened) {
+        const variant = item.number % 3;
+        cover.className = `card-cover surprise-cover-${variant} relative rounded-lg aspect-square flex flex-col items-center justify-center p-4 text-center border border-borderWarm/80`;
+        cover.innerHTML = `
+          ${item.type === "video" ? `<span class="absolute top-2.5 right-2.5 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/80 text-umber border border-borderWarm">Vídeo</span>` : ""}
+          ${giftIconSvg(item.type)}
+          <span class="mt-3 text-xs sm:text-sm font-semibold uppercase tracking-wider text-terracottaDark">
+            Pulsa para descubrir
+          </span>
+        `;
+        return;
+      }
+
+      if (failedKeys.has(item.key)) {
+        cover.className = "card-cover relative rounded-lg aspect-square flex flex-col items-center justify-center p-4 text-center bg-parchment border border-borderWarm/80";
+        cover.innerHTML = `
+          <span class="text-xs sm:text-sm font-medium text-umber">
+            Archivo no disponible
+          </span>
+        `;
+        return;
+      }
+
+      const animClass = animateReveal ? "reveal-anim" : "";
+
+      if (item.type === "foto") {
+        cover.className = `card-cover relative rounded-lg aspect-square overflow-hidden bg-parchment border border-terracotta/40 ${animClass}`;
+        const img = document.createElement("img");
+        img.src = item.src;
+        img.alt = `Portada del regalo #${item.number}`;
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.className = "w-full h-full object-cover transition-transform duration-500 group-hover:scale-105";
+        img.addEventListener("error", () => {
+          failedKeys.add(item.key);
+          renderCardCover(card, item);
+        }, { once: true });
+
+        const badge = document.createElement("span");
+        badge.className = "absolute top-2.5 left-2.5 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-cream/90 text-espresso shadow-sm pointer-events-none";
+        badge.textContent = "Abierta";
+
+        cover.innerHTML = "";
+        cover.appendChild(img);
+        cover.appendChild(badge);
+        return;
+      }
+
+      const baseName = item.src.split("/").pop().replace(/\.[^.]+$/, "");
+      const posterSrc = videoPosterCache.get(item.src) || `portadas-videos/${baseName}.jpg`;
+
+      cover.className = `card-cover relative rounded-lg aspect-square overflow-hidden bg-espresso border border-terracotta/40 flex items-center justify-center ${animClass}`;
+      cover.innerHTML = `
+        <img
+          src="${posterSrc}"
+          alt="Portada del vídeo #${item.number}"
+          loading="lazy"
+          decoding="async"
+          class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          onerror="this.remove();"
+        />
+        <span class="absolute top-2.5 left-2.5 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-cream/90 text-espresso shadow-sm pointer-events-none">
+          Abierto
+        </span>
+        <div class="absolute inset-0 bg-espresso/25 flex items-center justify-center pointer-events-none">
+          <div class="w-12 h-12 rounded-full bg-white/85 text-espresso flex items-center justify-center shadow">
+            <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+      `;
+
+      // En file:// muchos navegadores bloquean el canvas de vídeos locales por seguridad
+      if (!videoPosterCache.has(item.src) && !isFileProtocol) {
+        capturarPortadaVideo(item.src, (dataUrl) => {
+          if (!dataUrl || !openedKeys.has(item.key)) return;
+          videoPosterCache.set(item.src, dataUrl);
+          renderCardCover(card, item);
+        });
+      }
+    }
+
+    function capturarPortadaVideo(src, callback) {
+      const tempVideo = document.createElement("video");
+      tempVideo.muted = true;
+      tempVideo.playsInline = true;
+      tempVideo.preload = "metadata";
+
+      let done = false;
+      const finish = (url) => {
+        if (done) return;
+        done = true;
+        tempVideo.removeAttribute("src");
+        tempVideo.load();
+        callback(url);
+      };
+
+      const timeout = setTimeout(() => finish(null), 9000);
+
+      tempVideo.addEventListener("loadeddata", () => {
+        try {
+          tempVideo.currentTime = Math.min(0.1, (tempVideo.duration || 1) * 0.1);
+        } catch {
+          clearTimeout(timeout);
+          finish(null);
+        }
+      }, { once: true });
+
+      tempVideo.addEventListener("seeked", () => {
+        clearTimeout(timeout);
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = tempVideo.videoWidth || 480;
+          canvas.height = tempVideo.videoHeight || 360;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(tempVideo, 0, 0, canvas.width, canvas.height);
+          finish(canvas.toDataURL("image/jpeg", 0.72));
+        } catch {
+          finish(null);
+        }
+      }, { once: true });
+
+      tempVideo.addEventListener("error", () => {
+        clearTimeout(timeout);
+        finish(null);
+      }, { once: true });
+
+      tempVideo.src = src;
+    }
+
+    function createSurpriseCard(item) {
+      const card = document.createElement("article");
+      card.className = "polaroid-card p-3 pb-4 cursor-pointer group fade-in";
+      card.dataset.key = item.key;
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-label", `Abrir regalo número ${item.number}`);
+
+      const variant = item.number % 3;
+      card.innerHTML = `
+        <div class="card-cover surprise-cover-${variant} relative rounded-lg aspect-square flex flex-col items-center justify-center p-4 text-center border border-borderWarm/80"></div>
+        <div class="pt-3 text-center">
+          <p class="font-serif text-lg sm:text-xl font-medium text-espresso">
+            ${item.type === "foto" ? "Regalo" : "Vídeo regalo"} #${item.number}
+          </p>
+        </div>
+      `;
+
+      renderCardCover(card, item);
+
+      card.addEventListener("click", () => openLightbox(item, card));
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openLightbox(item, card);
+        }
+      });
+
+      return card;
+    }
+
+    function revealCardCover(item) {
+      const wasOpened = openedKeys.has(item.key);
+      openedKeys.add(item.key);
+      saveOpenedKeys();
+      const card = document.querySelector(`[data-key="${item.key}"]`);
+      if (card) renderCardCover(card, item, !wasOpened);
+      updateCounters();
+    }
+
+    resetCoversBtn.addEventListener("click", () => {
+      resetWarningBanner.classList.remove("hidden");
+    });
+
+    cancelResetBtn.addEventListener("click", () => {
+      resetWarningBanner.classList.add("hidden");
+    });
+
+    confirmResetBtn.addEventListener("click", () => {
+      openedKeys.clear();
+      failedKeys.clear();
+      saveOpenedKeys();
+      resetWarningBanner.classList.add("hidden");
+      renderAll();
+      const prevText = resetCoversBtn.textContent;
+      resetCoversBtn.textContent = "Portadas restauradas";
+      setTimeout(() => {
+        resetCoversBtn.textContent = prevText;
+      }, 1500);
+    });
+
+    function renderAll() {
+      updateCounters();
+
+      photoGrid.innerHTML = "";
+      PHOTOS.forEach((p) => photoGrid.appendChild(createSurpriseCard(p)));
+
+      videoGrid.innerHTML = "";
+      VIDEOS.forEach((v) => videoGrid.appendChild(createSurpriseCard(v)));
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => {
+          b.classList.remove("bg-terracotta", "text-white", "shadow-sm");
+          b.classList.add("bg-white", "text-espresso", "border", "border-borderWarm");
+        });
+        btn.classList.remove("bg-white", "text-espresso", "border", "border-borderWarm");
+        btn.classList.add("bg-terracotta", "text-white", "shadow-sm");
+
+        const filter = btn.dataset.filter;
+        photosSection.classList.toggle("hidden", filter === "videos");
+        videosSection.classList.toggle("hidden", filter === "fotos");
+      });
+    });
+
+    // =========================================================================
+    // VISOR INDIVIDUAL (SIN NAVEGACIÓN ENTRE ELEMENTOS)
+    // =========================================================================
+    const lightbox = document.getElementById("lightbox");
+    const lightboxStage = document.getElementById("lightbox-stage");
+    const lightboxLoading = document.getElementById("lightbox-loading");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxVideo = document.getElementById("lightbox-video");
+    const lightboxError = document.getElementById("lightbox-error");
+    const lightboxLabel = document.getElementById("lightbox-label");
+    const lightboxClose = document.getElementById("lightbox-close");
+    const lightboxCloseBottom = document.getElementById("lightbox-close-bottom");
+    let currentOpenedItem = null;
+    let lastFocusedCard = null;
+    let touchStartY = 0;
+    let touchDeltaY = 0;
+
+    function limpiarMediaVisor() {
+      lightboxVideo.pause();
+      lightboxVideo.currentTime = 0;
+      lightboxVideo.removeAttribute("src");
+      lightboxVideo.load();
+      lightboxImg.removeAttribute("src");
+      lightboxError.classList.add("hidden");
+      lightboxLoading.classList.add("hidden");
+      lightboxStage.style.transform = "";
+      lightboxStage.style.opacity = "";
+    }
+
+    function openLightbox(item, triggerEl = null) {
+      if (!item) return;
+      lastFocusedCard = triggerEl || document.activeElement;
+      currentOpenedItem = item;
+      revealCardCover(item);
+      limpiarMediaVisor();
+      lightboxLoading.classList.remove("hidden");
+
+      if (item.type === "foto") {
+        lightboxVideo.classList.add("hidden");
+        lightboxImg.classList.remove("hidden");
+        lightboxImg.onload = () => lightboxLoading.classList.add("hidden");
+        lightboxImg.src = item.src;
+        lightboxLabel.textContent = `Regalo #${item.number}`;
+      } else {
+        lightboxImg.classList.add("hidden");
+        lightboxVideo.classList.remove("hidden");
+        lightboxVideo.onloadedmetadata = () => lightboxLoading.classList.add("hidden");
+        lightboxVideo.src = item.src;
+        lightboxVideo.load();
+        lightboxLabel.textContent = `Vídeo regalo #${item.number}`;
+      }
+
+      lightbox.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      lightboxClose.focus();
+    }
+
+    lightboxImg.addEventListener("error", () => {
+      if (!currentOpenedItem || currentOpenedItem.type !== "foto") return;
+      failedKeys.add(currentOpenedItem.key);
+      lightboxLoading.classList.add("hidden");
+      lightboxError.classList.remove("hidden");
+      const card = document.querySelector(`[data-key="${currentOpenedItem.key}"]`);
+      if (card) renderCardCover(card, currentOpenedItem);
+    });
+
+    lightboxVideo.addEventListener("error", () => {
+      if (!currentOpenedItem || currentOpenedItem.type !== "video") return;
+      failedKeys.add(currentOpenedItem.key);
+      lightboxLoading.classList.add("hidden");
+      lightboxError.classList.remove("hidden");
+      const card = document.querySelector(`[data-key="${currentOpenedItem.key}"]`);
+      if (card) renderCardCover(card, currentOpenedItem);
+    });
+
+    function closeLightbox() {
+      lightbox.classList.add("hidden");
+      limpiarMediaVisor();
+      currentOpenedItem = null;
+      document.body.style.overflow = "";
+      if (lastFocusedCard && typeof lastFocusedCard.focus === "function") {
+        lastFocusedCard.focus();
+      }
+      lastFocusedCard = null;
+    }
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightboxCloseBottom.addEventListener("click", closeLightbox);
+
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox || e.target === lightboxStage) closeLightbox();
+    });
+
+    // Deslizar hacia abajo para cerrar en móvil
+    lightboxStage.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartY = e.touches[0].clientY;
+      touchDeltaY = 0;
+    }, { passive: true });
+
+    lightboxStage.addEventListener("touchmove", (e) => {
+      if (e.touches.length !== 1) return;
+      touchDeltaY = Math.max(0, e.touches[0].clientY - touchStartY);
+      if (touchDeltaY > 10) {
+        lightboxStage.style.transform = `translateY(${Math.min(touchDeltaY * 0.65, 160)}px)`;
+        lightboxStage.style.opacity = `${Math.max(0.45, 1 - touchDeltaY / 380)}`;
+      }
+    }, { passive: true });
+
+    lightboxStage.addEventListener("touchend", () => {
+      if (touchDeltaY > 120) {
+        closeLightbox();
+      } else {
+        lightboxStage.style.transform = "";
+        lightboxStage.style.opacity = "";
+      }
+      touchStartY = 0;
+      touchDeltaY = 0;
+    });
+
+    // Pausar vídeo si cambian de app o bloquean el móvil
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && !lightbox.classList.contains("hidden") && !lightboxVideo.paused) {
+        lightboxVideo.pause();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("hidden") && e.key === "Tab") {
+        e.preventDefault();
+        const nextFocus = document.activeElement === lightboxClose ? lightboxCloseBottom : lightboxClose;
+        nextFocus.focus();
+        return;
+      }
+      if (e.key !== "Escape") return;
+      if (!lightbox.classList.contains("hidden")) {
+        closeLightbox();
+      } else if (!resetWarningBanner.classList.contains("hidden")) {
+        resetWarningBanner.classList.add("hidden");
+      }
+    });
+
+    // =========================================================================
+    // CARGA DE LISTAS (PRIORIZA .js PARA FUNCIONAR TAMBIÉN EN file://)
+    // =========================================================================
+    async function cargarListaConFallback(jsVarName, jsonPath) {
+      if (Array.isArray(window[jsVarName]) && window[jsVarName].length > 0) {
+        return window[jsVarName];
+      }
+      if (isFileProtocol) return [];
+      try {
+        const res = await fetch(`${jsonPath}?v=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return [];
+        const data = await res.json();
+        return Array.isArray(data) ? data : [];
+      } catch {
+        return [];
+      }
+    }
+
+    async function cargarGaleria() {
+      const [rawPhotos, rawVideos] = await Promise.all([
+        cargarListaConFallback("FOTOS_LISTA", "fotos-lista.json"),
+        cargarListaConFallback("VIDEOS_LISTA", "videos-lista.json")
+      ]);
+
+      PHOTOS = normalizarLista(rawPhotos, "foto");
+      VIDEOS = normalizarLista(rawVideos, "video");
+      renderAll();
+    }
+
+    cargarGaleria();
+  </script>
+</body>
+</html>
